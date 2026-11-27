@@ -15,7 +15,6 @@ import java.util.Date
 import java.util.Locale
 import kotlin.math.atan2
 import kotlin.math.cos
-import kotlin.math.radians
 import kotlin.math.sin
 import kotlin.math.sqrt
 
