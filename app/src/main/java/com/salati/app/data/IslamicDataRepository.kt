@@ -156,74 +156,182 @@ object IslamicDataRepository {
 
     private val EMBEDDED_SURAHS: Map<Int, List<AyahItem>> = mapOf(
         1 to listOf(
-            AyahItem(1, "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", "Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux."),
-            AyahItem(2, "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ", "Louange à Allah, Seigneur de l'univers."),
-            AyahItem(3, "الرَّحْمَٰنِ الرَّحِيمِ", "Le Tout Miséricordieux, le Très Miséricordieux,"),
-            AyahItem(4, "مَالِكِ يَوْمِ الدِّينِ", "Maître du Jour de la rétribution."),
-            AyahItem(5, "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", "C'est Toi [Seul] que nous adorons, et c'est Toi [Seul] dont nous implorons secours."),
-            AyahItem(6, "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ", "Guide-nous dans le droit chemin,"),
-            AyahItem(7, "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ", "le chemin de ceux que Tu as comblés de faveurs, non pas de ceux qui ont encouru Ta colère, ni des égarés.")
-        ),
-        97 to listOf(
-            AyahItem(1, "إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ", "Nous l'avons certes, fait descendre (le Coran) pendant la nuit d'Al-Qadr."),
-            AyahItem(2, "وَمَا أَدْرَاكَ مَا لَيْلَةُ الْقَدْرِ", "Et qui te dira ce qu'est la nuit d'Al-Qadr ?"),
-            AyahItem(3, "لَيْلَةُ الْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ", "La nuit d'Al-Qadr est meilleure que mille mois."),
-            AyahItem(4, "تَنَزَّلُ الْمَلَائِكَةُ وَالرُّوحُ فِيهَا بِإِذْنِ رَبِّهِم مِّن كُلِّ أَمْرٍ", "Durant celle-ci descendent les Anges ainsi que l'Esprit, par permission de leur Seigneur pour tout ordre."),
-            AyahItem(5, "سَلَامٌ هِيَ حَتَّىٰ مَطْلَعِ الْفَجْرِ", "Elle est paix et salut jusqu'à l'apparition de l'aube.")
-        ),
-        103 to listOf(
-            AyahItem(1, "وَالْعَصْرِ", "Par le Temps !"),
-            AyahItem(2, "إِنَّ الْإِنسَانَ لَفِي خُسْرٍ", "L'homme est certes, en perdition,"),
-            AyahItem(3, "إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ", "sauf ceux qui croient et accomplissent les bonnes œuvres, s'enjoignent mutuellement la vérité et s'enjoignent mutuellement l'endurance.")
-        ),
-        108 to listOf(
-            AyahItem(1, "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ", "Nous t'avons certes, accordé l'Abondance."),
-            AyahItem(2, "فَصَلِّ لِرَبِّكَ وَانْحَرْ", "Accomplis la Salat pour ton Seigneur et sacrifie."),
-            AyahItem(3, "إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ", "Celui qui te hait sera certes, sans postérité.")
-        ),
-        109 to listOf(
-            AyahItem(1, "قُلْ يَا أَيُّهَا الْكَافِرُونَ", "Dis : « Ô vous les infidèles !"),
-            AyahItem(2, "لَا أَعْبُدُ مَا تَعْبُدُونَ", "Je n'adore pas ce que vous adorez."),
-            AyahItem(3, "وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ", "Et vous n'êtes pas adorateurs de Ce que j'adore."),
-            AyahItem(4, "وَلَا أَنَا عَابِدٌ مَّا عَبَدتُّمْ", "Je ne suis pas adorateur de ce que vous adorez."),
-            AyahItem(5, "وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ", "Et vous n'êtes pas adorateurs de Ce que j'adore."),
-            AyahItem(6, "لَكُمْ دِينُكُمْ وَلِيَ دِينِ", "À vous votre religion, et à moi ma religion ».")
-        ),
-        110 to listOf(
-            AyahItem(1, "إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ", "Lorsque vient le secours d'Allah ainsi que la victoire,"),
-            AyahItem(2, "وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا", "et que tu vois les gens entrer en foule dans la religion d'Allah,"),
-            AyahItem(3, "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ ۚ إِنَّهُ كَانَ تَوَّابًا", "alors, par la louange, célèbre la gloire de ton Seigneur et implore Son pardon. Car c'est Lui le grand Accueillant au repentir.")
+            AyahItem(
+                1,
+                "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+                "Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux.",
+                "أبتدئ قراءة القرآن باسم الله مستعينًا به، (اللهِ) علم على الرب -تبارك وتعالى- المعبود بحق دون سواه، (الرَّحْمَنِ) ذي الرحمة العامة الذي وسعت رحمته جميع الخلق، (الرَّحِيمِ) بالمؤمنين.",
+                "Je commence la récitation du Coran par le Nom d'Allah en implorant Son aide. « Ar-Rahman » désigne Sa miséricorde universelle qui englobe toute la création, tandis que « Ar-Rahim » désigne Sa miséricorde particulière accordée aux croyants."
+            ),
+            AyahItem(
+                2,
+                "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+                "Louange à Allah, Seigneur de l'univers.",
+                "الثناء على الله بصفاته التي كلُّها أوصاف كمال، وبنعمه الظاهرة والباطنة، الدينية والدنيوية، وهو سبحانه المربي جميع الخلق بتدبيره ونعمه.",
+                "Toutes les louanges parfaites appartiennent exclusivement à Allah pour Ses attributs sublimes et Ses bienfaits apparents et cachés. Il est le Seigneur (Rabb) qui crée, pourvoit et gouverne l'ensemble des mondes."
+            ),
+            AyahItem(
+                3,
+                "الرَّحْمَٰنِ الرَّحِيمِ",
+                "Le Tout Miséricordieux, le Très Miséricordieux,",
+                "الرحمن الذي وسعت رحمته جميع الخلق، الرحيم بالمؤمنين، وهما اسمان من أسماء الله تعالى.",
+                "Rappel de l'immensité de la miséricorde divine après la mention de Sa seigneurie, afin d'équilibrer dans le cœur du croyant la crainte révérencielle et l'espérance."
+            ),
+            AyahItem(
+                4,
+                "مَالِكِ يَوْمِ الدِّينِ",
+                "Maître du Jour de la rétribution.",
+                "وهو سبحانه وحده مالك يوم القيامة، وهو يوم الجزاء على الأعمال. وفي قراءة المسلم لهذه الآية في كل ركعة تذكير له باليوم الآخر، وحثٌّ له على الاستعداد بالعمل الصالح.",
+                "Allah est l'Unique Souverain absolu du Jour du Jugement dernier où chacun sera rétribué selon ses œuvres. Réciter ce verset à chaque unité de prière rappelle au croyant l'Au-delà et l'incite à préparer de bonnes actions."
+            ),
+            AyahItem(
+                5,
+                "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+                "C'est Toi [Seul] que nous adorons, et c'est Toi [Seul] dont nous implorons secours.",
+                "إنا نخصك وحدك بالعبادة، ونستعين بك وحدك في جميع أمورنا، فالأمر كله بيدك، لا يملك منه أحد مثقال ذرة.",
+                "Nous Te vouons un culte exclusif sans rien T'associer, et nous n'implorons le secours que de Toi Seul dans l'accomplissement de l'obéissance et dans toutes nos affaires."
+            ),
+            AyahItem(
+                6,
+                "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ",
+                "Guide-nous dans le droit chemin,",
+                "دُلَّنا وأرشدنا ووفقنا إلى الطريق المستقيم، وثبتنا عليه حتى نلقاك، وهو الإسلام الذي الذي بيَّنه رسول الله ﷺ.",
+                "Montre-nous, facilite-nous et maintiens-nous fermes sur la voie droite de l'Islam authentique jusqu'à notre rencontre avec Toi."
+            ),
+            AyahItem(
+                7,
+                "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",
+                "le chemin de ceux que Tu as comblés de faveurs, non pas de ceux qui ont encouru Ta colère, ni des égarés.",
+                "طريق الذين أنعمت عليهم من النبيين والصديقين والشهداء والصالحين، غير طريق المغضوب عليهم الذين عرفوا الحق ولم يعملوا به، وغير طريق الضالين الذين تاهوا عن الحق لجهلهم.",
+                "La voie des prophètes, des véridiques, des martyrs et des vertueux ; préservée de la voie de ceux qui ont connu la vérité mais l'ont rejetée par orgueil, et de ceux qui se sont égarés par ignorance."
+            )
         ),
         112 to listOf(
-            AyahItem(1, "قُلْ هُوَ اللَّهُ أَحَدٌ", "Dis : « Il est Allah, Unique."),
-            AyahItem(2, "اللَّهُ الصَّمَدُ", "Allah, Le Seul à être imploré pour ce que nous désirons."),
-            AyahItem(3, "لَمْ يَلِدْ وَلَمْ يُولَدْ", "Il n'a jamais engendré, n'a pas été engendré non plus."),
-            AyahItem(4, "وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ", "Et nul n'est égal à Lui ».")
+            AyahItem(
+                1,
+                "قُلْ هُوَ اللَّهُ أَحَدٌ",
+                "Dis : « Il est Allah, Unique.",
+                "قل -أيها الرسول-: هو الله الواحد الأحد، المتفرد بالألوهية والربوبية والأسماء والصفات، لا يشاركه أحد فيها.",
+                "Proclame avec certitude : Il est Allah, l'Unique (Al-Ahad), sans égal ni associé dans Sa divinité, Sa seigneurie et Ses noms parfaits."
+            ),
+            AyahItem(
+                2,
+                "اللَّهُ الصَّمَدُ",
+                "Allah, Le Seul à être imploré pour ce que nous désirons.",
+                "الله وحده المقصود في قضاء الحوائج والرغائب، الكامل في صفاته، الذي يفتقر إليه جميع خلقه وهو غني عنهم.",
+                "« As-Samad » signifie le Maître absolu vers Qui toutes les créatures se tournent pour leurs besoins, tandis que Lui Seul se suffit à Lui-même et n'a besoin de personne."
+            ),
+            AyahItem(
+                3,
+                "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+                "Il n'a jamais engendré, n'a pas été engendré non plus.",
+                "ليس له ولد ولا والد ولا صاحبة؛ لتنزهه عن الحاجة والمشابهة لخلقه.",
+                "Allah n'a ni enfant, ni père, ni compagne : Il est totalement transcendant et exempt de toute ressemblance avec les créatures."
+            ),
+            AyahItem(
+                4,
+                "وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ",
+                "Et nul n'est égal à Lui ».",
+                "ولم يكن له مكافئًا ولا مماثلًا أحد من خلقه، لا في أسمائه ولا في صفاته ولا في أفعاله، تبارك وتعالى.",
+                "Personne parmi les créatures n'est semblable, comparable ou équivalent à Allah dans Son essence, Ses attributs ou Ses actes."
+            )
         ),
         113 to listOf(
-            AyahItem(1, "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ", "Dis : « Je cherche protection auprès du Seigneur de l'aube naissante,"),
-            AyahItem(2, "مِن شَرِّ مَا خَلَقَ", "contre le mal des êtres qu'Il a créés,"),
-            AyahItem(3, "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ", "contre le mal de l'obscurité quand elle s'approfondit,"),
-            AyahItem(4, "وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ", "contre le mal de celles qui soufflent sur les nœuds,"),
-            AyahItem(5, "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ", "et contre le mal de l'envieux quand il envie ».")
+            AyahItem(
+                1,
+                "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ",
+                "Dis : « Je cherche protection auprès du Seigneur de l'aube naissante,",
+                "قل -أيها الرسول-: أعوذ وأعتصم برب الفلق، وهو الصبح الذي ينفلق عنه ظلام الليل.",
+                "Dis : Je cherche refuge et protection auprès du Seigneur de l'aube qui fend l'obscurité de la nuit par Sa lumière."
+            ),
+            AyahItem(
+                2,
+                "مِن شَرِّ مَا خَلَقَ",
+                "contre le mal des êtres qu'Il a créés,",
+                "من شر جميع المخلوقات وأذاها.",
+                "Contre le mal et la nuisance de toute créature susceptible de nuire."
+            ),
+            AyahItem(
+                3,
+                "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
+                "contre le mal de l'obscurité quand elle s'approfondit,",
+                "ومن شر ليل شديد الظلمة إذا دخل وتغلغل، وما فيه من الشرور والمؤذيات.",
+                "Contre les dangers qui se répandent lorsque la nuit tombe et que son obscurité devient profonde."
+            ),
+            AyahItem(
+                4,
+                "وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ",
+                "contre le mal de celles qui soufflent sur les nœuds,",
+                "ومن شر السواحر اللاتي ينفخن فيما يعقدن من عقد بقصد السحر والأذى.",
+                "Contre le mal de la sorcellerie et de ceux qui pratiquent des incantations maléfiques."
+            ),
+            AyahItem(
+                5,
+                "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+                "et contre le mal de l'envieux quand il envie ».",
+                "ومن شر حاسد مبغض للناس إذا أظهر حسده وعمل بمقتضاه من إيقاع الضرر بالمحسود.",
+                "Contre la nuisance de l'envieux lorsqu'il laisse agir sa jalousie et souhaite la disparition des bienfaits d'autrui."
+            )
         ),
         114 to listOf(
-            AyahItem(1, "قُلْ أَعُوذُ بِرَبِّ النَّاسِ", "Dis : « Je cherche protection auprès du Seigneur des hommes,"),
-            AyahItem(2, "مَلِكِ النَّاسِ", "Le Souverain des hommes,"),
-            AyahItem(3, "إِلَٰهِ النَّاسِ", "Dieu des hommes,"),
-            AyahItem(4, "مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ", "contre le mal du mauvais conseiller, furtif,"),
-            AyahItem(5, "الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ", "qui souffle le mal dans les poitrines des hommes,"),
-            AyahItem(6, "مِنَ الْجِنَّةِ وَالنَّاسِ", "qu'il (le conseiller) soit un djinn, ou un être humain ».")
+            AyahItem(
+                1,
+                "قُلْ أَعُوذُ بِرَبِّ النَّاسِ",
+                "Dis : « Je cherche protection auprès du Seigneur des hommes,",
+                "قل -أيها الرسول-: أعوذ وأعتصم برب الناس، القادر وحده على رد شر الوسواس.",
+                "Dis : Je cherche refuge auprès du Seigneur et Éducateur de tous les hommes, Seul capable de repousser le mal des suggestions démoniaques."
+            ),
+            AyahItem(
+                2,
+                "مَلِكِ النَّاسِ",
+                "Le Souverain des hommes,",
+                "ملك الناس المتصرف في كل شؤونهم، الغني عنهم.",
+                "Le Roi véritable des hommes, Qui dispose souverainement de toutes leurs affaires."
+            ),
+            AyahItem(
+                3,
+                "إِلَٰهِ النَّاسِ",
+                "Dieu des hommes,",
+                "إله الناس الذي لا معبود بحق سواه.",
+                "La Divinité unique des hommes, le Seul digne d'être adoré."
+            ),
+            AyahItem(
+                4,
+                "مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ",
+                "contre le mal du mauvais conseiller, furtif,",
+                "من أذى الشيطان الذي يوسوس عند الغفلة، ويختفي ويتأخر عند ذكر الله.",
+                "Contre le mal du tentateur (Satan) qui insuffle le mal lorsque le cœur est distrait, et qui se retire dès que le serviteur invoque Allah."
+            ),
+            AyahItem(
+                5,
+                "الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ",
+                "qui souffle le mal dans les poitrines des hommes,",
+                "الذي يبث الشر والشكوك في صدور الناس.",
+                "Celui qui sème le doute et la tentation dans les cœurs des êtres humains."
+            ),
+            AyahItem(
+                6,
+                "مِنَ الْجِنَّةِ وَالنَّاسِ",
+                "qu'il (le conseiller) soit un djinn, ou un être humain ».",
+                "من شياطين الجن وشياطين الإنس الذين يزينون الشر ويصدون عن الخير.",
+                "Qu'il s'agisse des démons parmi les djinns ou des mauvais conseillers parmi les hommes qui incitent au mal."
+            )
         )
     )
 
-    suspend fun getSurahAyahs(context: Context, surahNumber: Int): Result<List<AyahItem>> =
+    suspend fun getSurahAyahs(
+        context: Context,
+        surahNumber: Int,
+        tafsirEdition: String = "ar.muyassar"
+    ): Result<List<AyahItem>> =
         withContext(Dispatchers.IO) {
-            EMBEDDED_SURAHS[surahNumber]?.let {
-                return@withContext Result.success(it)
+            if (tafsirEdition == "ar.muyassar") {
+                EMBEDDED_SURAHS[surahNumber]?.let {
+                    return@withContext Result.success(it)
+                }
             }
 
-            val cacheFile = File(context.filesDir, "surah_cache_$surahNumber.json")
+            val cacheFile = File(context.filesDir, "surah_tafsir_${tafsirEdition}_$surahNumber.json")
             if (cacheFile.exists()) {
                 try {
                     val parsed = parseCachedJson(cacheFile.readText())
@@ -236,10 +344,10 @@ object IslamicDataRepository {
             }
 
             try {
-                val url = URL("https://api.alquran.cloud/v1/surah/$surahNumber/editions/quran-uthmani,fr.hamidullah")
+                val url = URL("https://api.alquran.cloud/v1/surah/$surahNumber/editions/quran-uthmani,fr.hamidullah,$tafsirEdition")
                 val conn = (url.openConnection() as HttpURLConnection).apply {
                     connectTimeout = 10000
-                    readTimeout = 12000
+                    readTimeout = 15000
                     requestMethod = "GET"
                 }
 
@@ -249,7 +357,11 @@ object IslamicDataRepository {
                     val dataArray = root.getJSONArray("data")
                     val arabicAyahs = dataArray.getJSONObject(0).getJSONArray("ayahs")
                     val frenchAyahs = dataArray.getJSONObject(1).getJSONArray("ayahs")
+                    val tafsirAyahs = if (dataArray.length() > 2) {
+                        dataArray.getJSONObject(2).getJSONArray("ayahs")
+                    } else null
 
+                    val embeddedFallback = EMBEDDED_SURAHS[surahNumber]
                     val resultList = mutableListOf<AyahItem>()
                     val cacheArray = JSONArray()
 
@@ -259,21 +371,28 @@ object IslamicDataRepository {
                         val num = arObj.getInt("numberInSurah")
                         val arText = arObj.getString("text")
                         val frText = frObj.getString("text")
-                        resultList.add(AyahItem(num, arText, frText))
+                        val tafsirArText = tafsirAyahs?.getJSONObject(i)?.optString("text", "") ?: ""
+                        val tafsirFrText = embeddedFallback?.getOrNull(i)?.tafsirFr ?: ""
+
+                        resultList.add(AyahItem(num, arText, frText, tafsirArText, tafsirFrText))
 
                         cacheArray.put(JSONObject().apply {
                             put("n", num)
                             put("ar", arText)
                             put("fr", frText)
+                            put("tar", tafsirArText)
+                            put("tfr", tafsirFrText)
                         })
                     }
 
                     cacheFile.writeText(cacheArray.toString())
                     Result.success(resultList)
                 } else {
+                    EMBEDDED_SURAHS[surahNumber]?.let { return@withContext Result.success(it) }
                     Result.failure(Exception("Erreur serveur (${conn.responseCode})"))
                 }
             } catch (e: Exception) {
+                EMBEDDED_SURAHS[surahNumber]?.let { return@withContext Result.success(it) }
                 Result.failure(e)
             }
         }
@@ -283,7 +402,15 @@ object IslamicDataRepository {
         val list = mutableListOf<AyahItem>()
         for (i in 0 until arr.length()) {
             val obj = arr.getJSONObject(i)
-            list.add(AyahItem(obj.getInt("n"), obj.getString("ar"), obj.getString("fr")))
+            list.add(
+                AyahItem(
+                    numberInSurah = obj.getInt("n"),
+                    textAr = obj.getString("ar"),
+                    textFr = obj.getString("fr"),
+                    tafsirAr = obj.optString("tar", ""),
+                    tafsirFr = obj.optString("tfr", "")
+                )
+            )
         }
         return list
     }
