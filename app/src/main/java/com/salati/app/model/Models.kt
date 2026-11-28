@@ -36,7 +36,9 @@ data class SurahInfo(
 data class AyahItem(
     val numberInSurah: Int,
     val textAr: String,
-    val textFr: String
+    val textFr: String,
+    val tafsirAr: String = "",
+    val tafsirFr: String = ""
 )
 
 data class HadithItem(
