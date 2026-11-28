@@ -1,6 +1,7 @@
 package com.salati.app.ui.screens
 
 import android.content.Context
+import android.content.Intent
 import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.widget.Toast
@@ -20,12 +21,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Pause
@@ -33,6 +38,7 @@ import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.SkipPrevious
 import androidx.compose.material.icons.filled.Stop
@@ -41,6 +47,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -73,6 +80,7 @@ import com.salati.app.model.AyahItem
 import com.salati.app.model.SurahInfo
 import com.salati.app.ui.theme.EmeraldPrimary
 import com.salati.app.ui.theme.GoldAccent
+import com.salati.app.ui.theme.GoldSoft
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -87,12 +95,23 @@ private data class ReciterOption(
     val folder: String
 )
 
+private data class TafsirSourceOption(
+    val id: String,
+    val nameFr: String,
+    val nameAr: String
+)
+
 private val QURAN_RECITERS = listOf(
     ReciterOption("alafasy", "Mishary Rashid Alafasy", "مشاري راشد العفاسي", "Alafasy_128kbps"),
     ReciterOption("husary", "Mahmoud Khalil Al-Husary", "محمود خليل الحصري", "Husary_128kbps"),
     ReciterOption("abdulbasit", "Abdul Basit Abdus Samad", "عبد الباسط عبد الصمد", "AbdulSamad_64kbps_QuranExplorer.Com"),
     ReciterOption("dussary", "Yasser Ad-Dossari", "ياسر الدوسري", "Yasser_Ad-Dussary_128kbps"),
     ReciterOption("shuraym", "Saood Ash-Shuraym", "سعود الشريم", "Shuraym_64kbps")
+)
+
+private val TAFSIR_SOURCES = listOf(
+    TafsirSourceOption("ar.muyassar", "Al-Tafsir Al-Muyassar", "التفسير الميسر"),
+    TafsirSourceOption("ar.jalalayn", "Tafsir Al-Jalalayn", "تفسير الجلالين")
 )
 
 @Composable
@@ -271,8 +290,18 @@ private fun SurahDetailView(
     var isLoading by remember { mutableStateOf(true) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
     var showFrench by remember { mutableStateOf(true) }
+    var showInlineTafsir by remember { mutableStateOf(true) }
     var arabicFontSize by remember { mutableFloatStateOf(24f) }
 
+    // Tafsir States
+    var selectedTafsirSource by remember {
+        val savedTafsir = prefs.getString("quran_tafsir_id", "ar.muyassar")
+        mutableStateOf(TAFSIR_SOURCES.firstOrNull { it.id == savedTafsir } ?: TAFSIR_SOURCES[0])
+    }
+    var showTafsirSourceDialog by remember { mutableStateOf(false) }
+    var selectedAyahForTafsirDialog by remember { mutableStateOf<AyahItem?>(null) }
+
+    // Voice / Audio Recitation States
     var selectedReciter by remember {
         val savedId = prefs.getString("quran_reciter_id", "alafasy")
         mutableStateOf(QURAN_RECITERS.firstOrNull { it.id == savedId } ?: QURAN_RECITERS[0])
@@ -297,20 +326,20 @@ private fun SurahDetailView(
         }
     }
 
-    LaunchedEffect(surah.number) {
+    LaunchedEffect(surah.number, selectedTafsirSource) {
         isLoading = true
         errorMessage = null
-        currentPlayingAyah = null
-        val res = IslamicDataRepository.getSurahAyahs(context, surah.number)
+        val res = IslamicDataRepository.getSurahAyahs(context, surah.number, selectedTafsirSource.id)
         res.onSuccess {
             ayahs = it
             isLoading = false
         }.onFailure {
-            errorMessage = "Connexion requise pour le premier chargement de cette sourate (elle sera ensuite sauvegardée hors-ligne)."
+            errorMessage = "Connexion requise pour le premier chargement de cette sourate et de son Tafsir (sauvegardés ensuite hors-ligne)."
             isLoading = false
         }
     }
 
+    // Play & auto-advance Ayah by Ayah
     LaunchedEffect(currentPlayingAyah, selectedReciter, playbackTrigger) {
         val targetAyah = currentPlayingAyah
         if (targetAyah == null) {
@@ -392,6 +421,7 @@ private fun SurahDetailView(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
     ) {
+        // Top Header Bar
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -455,29 +485,55 @@ private fun SurahDetailView(
             }
         }
 
-        Row(
+        // Reading & Tafsir Controls Bar
+        LazyRow(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 4.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
+                .padding(horizontal = 12.dp, vertical = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            FilterChip(
-                selected = showFrench,
-                onClick = { showFrench = !showFrench },
-                label = { Text(if (showFrench) "Traduction FR" else "Arabe seul") }
-            )
-
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = { if (arabicFontSize > 18f) arabicFontSize -= 2f }) {
-                    Text("A-", fontWeight = FontWeight.Bold)
-                }
-                TextButton(onClick = { if (arabicFontSize < 38f) arabicFontSize += 2f }) {
-                    Text("A+", fontWeight = FontWeight.Bold)
+            item {
+                FilterChip(
+                    selected = showInlineTafsir,
+                    onClick = { showInlineTafsir = !showInlineTafsir },
+                    leadingIcon = {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.MenuBook,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp)
+                        )
+                    },
+                    label = { Text(if (showInlineTafsir) "Tafsir : Affiché" else "Tafsir : Masqué") }
+                )
+            }
+            item {
+                FilterChip(
+                    selected = false,
+                    onClick = { showTafsirSourceDialog = true },
+                    label = { Text(selectedTafsirSource.nameAr) }
+                )
+            }
+            item {
+                FilterChip(
+                    selected = showFrench,
+                    onClick = { showFrench = !showFrench },
+                    label = { Text(if (showFrench) "FR" else "Arabe seul") }
+                )
+            }
+            item {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    TextButton(onClick = { if (arabicFontSize > 18f) arabicFontSize -= 2f }) {
+                        Text("A-", fontWeight = FontWeight.Bold)
+                    }
+                    TextButton(onClick = { if (arabicFontSize < 38f) arabicFontSize += 2f }) {
+                        Text("A+", fontWeight = FontWeight.Bold)
+                    }
                 }
             }
         }
 
+        // Main Quran Content
         Box(modifier = Modifier.weight(1f)) {
             when {
                 isLoading -> {
@@ -554,6 +610,7 @@ private fun SurahDetailView(
                                 )
                             ) {
                                 Column(modifier = Modifier.padding(14.dp)) {
+                                    // Top Row: Verse Badge + Tafsir Button + Audio Icon
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
                                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -576,16 +633,34 @@ private fun SurahDetailView(
                                             )
                                         }
 
-                                        Icon(
-                                            imageVector = Icons.AutoMirrored.Filled.VolumeUp,
-                                            contentDescription = "Écouter ce verset",
-                                            modifier = Modifier.size(18.dp),
-                                            tint = if (isCurrent) EmeraldPrimary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
-                                        )
+                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                            Box(
+                                                modifier = Modifier
+                                                    .clip(RoundedCornerShape(8.dp))
+                                                    .background(GoldSoft)
+                                                    .clickable { selectedAyahForTafsirDialog = ayah }
+                                                    .padding(horizontal = 10.dp, vertical = 3.dp)
+                                            ) {
+                                                Text(
+                                                    text = "التفسير • Tafsir",
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = Color(0xFF5A3E00)
+                                                )
+                                            }
+                                            Spacer(modifier = Modifier.width(8.dp))
+                                            Icon(
+                                                imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                                                contentDescription = "Écouter ce verset",
+                                                modifier = Modifier.size(18.dp),
+                                                tint = if (isCurrent) EmeraldPrimary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                                            )
+                                        }
                                     }
 
                                     Spacer(modifier = Modifier.height(8.dp))
 
+                                    // Arabic Verse
                                     Text(
                                         text = "${ayah.textAr} ﴿${ayah.numberInSurah}﴾",
                                         modifier = Modifier.fillMaxWidth(),
@@ -595,6 +670,7 @@ private fun SurahDetailView(
                                         fontWeight = FontWeight.Medium
                                     )
 
+                                    // French Translation
                                     if (showFrench) {
                                         Spacer(modifier = Modifier.height(8.dp))
                                         Text(
@@ -602,6 +678,45 @@ private fun SurahDetailView(
                                             style = MaterialTheme.typography.bodyMedium,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
+                                    }
+
+                                    // Inline Tafsir Block
+                                    if (showInlineTafsir && (ayah.tafsirAr.isNotEmpty() || ayah.tafsirFr.isNotEmpty())) {
+                                        Spacer(modifier = Modifier.height(10.dp))
+                                        Box(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .clip(RoundedCornerShape(10.dp))
+                                                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f))
+                                                .padding(10.dp)
+                                        ) {
+                                            Column {
+                                                Text(
+                                                    text = "التفسير (${selectedTafsirSource.nameAr})",
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = GoldAccent
+                                                )
+                                                if (ayah.tafsirAr.isNotEmpty()) {
+                                                    Spacer(modifier = Modifier.height(4.dp))
+                                                    Text(
+                                                        text = ayah.tafsirAr,
+                                                        modifier = Modifier.fillMaxWidth(),
+                                                        textAlign = TextAlign.End,
+                                                        style = MaterialTheme.typography.bodyMedium,
+                                                        lineHeight = 24.sp
+                                                    )
+                                                }
+                                                if (ayah.tafsirFr.isNotEmpty()) {
+                                                    Spacer(modifier = Modifier.height(6.dp))
+                                                    Text(
+                                                        text = ayah.tafsirFr,
+                                                        style = MaterialTheme.typography.bodySmall,
+                                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                    )
+                                                }
+                                            }
+                                        }
                                     }
                                 }
                             }
@@ -611,6 +726,7 @@ private fun SurahDetailView(
             }
         }
 
+        // Bottom Voice Player Bar
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shadowElevation = 8.dp,
@@ -737,6 +853,172 @@ private fun SurahDetailView(
         }
     }
 
+    // Detailed Tafsir Modal Dialog for a specific Ayah
+    selectedAyahForTafsirDialog?.let { ayah ->
+        AlertDialog(
+            onDismissRequest = { selectedAyahForTafsirDialog = null },
+            title = {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "Tafsir • ${surah.nameFr} (${surah.number}:${ayah.numberInSurah})",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                    IconButton(onClick = {
+                        val shareBody = buildString {
+                            append("${surah.nameFr} (${surah.number}:${ayah.numberInSurah})
+
+")
+                            append("${ayah.textAr}
+
+")
+                            append("${ayah.textFr}
+
+")
+                            if (ayah.tafsirAr.isNotEmpty()) {
+                                append("التفسير (${selectedTafsirSource.nameAr}) :
+${ayah.tafsirAr}
+
+")
+                            }
+                            if (ayah.tafsirFr.isNotEmpty()) {
+                                append("Explication :
+${ayah.tafsirFr}")
+                            }
+                        }
+                        val intent = Intent(Intent.ACTION_SEND).apply {
+                            putExtra(Intent.EXTRA_TEXT, shareBody)
+                            type = "text/plain"
+                        }
+                        context.startActivity(Intent.createChooser(intent, "Partager le Tafsir"))
+                    }) {
+                        Icon(
+                            imageVector = Icons.Default.Share,
+                            contentDescription = "Partager le Tafsir",
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                }
+            },
+            text = {
+                Column(
+                    modifier = Modifier
+                        .height(380.dp)
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Text(
+                        text = ayah.textAr,
+                        modifier = Modifier.fillMaxWidth(),
+                        textAlign = TextAlign.End,
+                        fontSize = 22.sp,
+                        lineHeight = 36.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Text(
+                        text = ayah.textFr,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    HorizontalDivider()
+                    Text(
+                        text = "التفسير — ${selectedTafsirSource.nameAr}",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = GoldAccent
+                    )
+                    if (ayah.tafsirAr.isNotEmpty()) {
+                        Text(
+                            text = ayah.tafsirAr,
+                            modifier = Modifier.fillMaxWidth(),
+                            textAlign = TextAlign.End,
+                            fontSize = 18.sp,
+                            lineHeight = 30.sp
+                        )
+                    } else {
+                        Text(
+                            text = "Connectez-vous à internet une première fois pour télécharger le Tafsir complet de cette sourate.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    if (ayah.tafsirFr.isNotEmpty()) {
+                        HorizontalDivider()
+                        Text(
+                            text = "Explication en français :",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        Text(
+                            text = ayah.tafsirFr,
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { selectedAyahForTafsirDialog = null }) {
+                    Text("Fermer")
+                }
+            }
+        )
+    }
+
+    // Tafsir Source Selection Dialog
+    if (showTafsirSourceDialog) {
+        AlertDialog(
+            onDismissRequest = { showTafsirSourceDialog = false },
+            title = { Text("Choisir le livre de Tafsir") },
+            text = {
+                Column {
+                    TAFSIR_SOURCES.forEach { source ->
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable {
+                                    selectedTafsirSource = source
+                                    prefs.edit().putString("quran_tafsir_id", source.id).apply()
+                                    showTafsirSourceDialog = false
+                                }
+                                .padding(vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            RadioButton(
+                                selected = source.id == selectedTafsirSource.id,
+                                onClick = {
+                                    selectedTafsirSource = source
+                                    prefs.edit().putString("quran_tafsir_id", source.id).apply()
+                                    showTafsirSourceDialog = false
+                                }
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Column {
+                                Text(source.nameFr, fontWeight = FontWeight.SemiBold)
+                                Text(
+                                    source.nameAr,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showTafsirSourceDialog = false }) {
+                    Text("Fermer")
+                }
+            }
+        )
+    }
+
+    // Reciter Selection Dialog
     if (showReciterDialog) {
         AlertDialog(
             onDismissRequest = { showReciterDialog = false },
