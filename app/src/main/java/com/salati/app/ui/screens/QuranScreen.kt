@@ -869,25 +869,15 @@ private fun SurahDetailView(
                         fontWeight = FontWeight.Bold
                     )
                     IconButton(onClick = {
-                        val shareBody = buildString {
-                            append("${surah.nameFr} (${surah.number}:${ayah.numberInSurah})
-
-")
-                            append("${ayah.textAr}
-
-")
-                            append("${ayah.textFr}
-
-")
+                      val shareBody = buildString {
+                            append("${surah.nameFr} (${surah.number}:${ayah.numberInSurah})\n\n")
+                            append("${ayah.textAr}\n\n")
+                            append("${ayah.textFr}\n\n")
                             if (ayah.tafsirAr.isNotEmpty()) {
-                                append("التفسير (${selectedTafsirSource.nameAr}) :
-${ayah.tafsirAr}
-
-")
+                                append("التفسير (${selectedTafsirSource.nameAr}) :\n${ayah.tafsirAr}\n\n")
                             }
                             if (ayah.tafsirFr.isNotEmpty()) {
-                                append("Explication :
-${ayah.tafsirFr}")
+                                append("Explication :\n${ayah.tafsirFr}")
                             }
                         }
                         val intent = Intent(Intent.ACTION_SEND).apply {
