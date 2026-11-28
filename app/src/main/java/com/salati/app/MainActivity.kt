@@ -21,6 +21,8 @@ import androidx.compose.material.icons.filled.AccessTime
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.FormatQuote
 import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -36,11 +38,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import com.salati.app.service.PrayerAlarmReceiver
 import com.salati.app.service.PrayerCalculator
 import com.salati.app.ui.screens.HadithScreen
+import com.salati.app.ui.screens.KidsGamesScreen
 import com.salati.app.ui.screens.PrayerScreen
+import com.salati.app.ui.screens.ProphetsScreen
 import com.salati.app.ui.screens.QiblaScreen
 import com.salati.app.ui.screens.QuranScreen
 import com.salati.app.ui.theme.SalatiTheme
@@ -68,6 +74,7 @@ fun SalatiApp() {
     var longitude by remember { mutableDoubleStateOf(prefs.getFloat("longitude", -7.5898f).toDouble()) }
     var methodId by remember { mutableStateOf(prefs.getString("method_id", "HABOUS") ?: "HABOUS") }
     var lastReadSurah by remember { mutableIntStateOf(prefs.getInt("last_surah", 1)) }
+    var kidsStars by remember { mutableIntStateOf(prefs.getInt("kids_stars", 0)) }
 
     var enabledAlarms by remember {
         mutableStateOf(
@@ -84,7 +91,6 @@ fun SalatiApp() {
         )
     }
 
-    // Schedule notifications whenever location/method/alarms change
     LaunchedEffect(latitude, longitude, methodId, enabledAlarms) {
         val prayers = PrayerCalculator.calculateDailyPrayers(latitude, longitude, methodId)
         PrayerAlarmReceiver.schedulePrayerAlarms(context, prayers, enabledAlarms)
@@ -132,25 +138,37 @@ fun SalatiApp() {
                     selected = selectedTab == 0,
                     onClick = { selectedTab = 0 },
                     icon = { Icon(Icons.Default.AccessTime, contentDescription = "Prières") },
-                    label = { Text("Prières") }
+                    label = { Text("Prières", fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) }
                 )
                 NavigationBarItem(
                     selected = selectedTab == 1,
                     onClick = { selectedTab = 1 },
                     icon = { Icon(Icons.Default.Explore, contentDescription = "Qibla") },
-                    label = { Text("Qibla") }
+                    label = { Text("Qibla", fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) }
                 )
                 NavigationBarItem(
                     selected = selectedTab == 2,
                     onClick = { selectedTab = 2 },
                     icon = { Icon(Icons.Default.MenuBook, contentDescription = "Coran") },
-                    label = { Text("Coran") }
+                    label = { Text("Coran", fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) }
                 )
                 NavigationBarItem(
                     selected = selectedTab == 3,
                     onClick = { selectedTab = 3 },
+                    icon = { Icon(Icons.Default.VideoLibrary, contentDescription = "Qissas") },
+                    label = { Text("Qissas", fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                )
+                NavigationBarItem(
+                    selected = selectedTab == 4,
+                    onClick = { selectedTab = 4 },
                     icon = { Icon(Icons.Default.FormatQuote, contentDescription = "Hadiths") },
-                    label = { Text("Hadiths") }
+                    label = { Text("Hadiths", fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                )
+                NavigationBarItem(
+                    selected = selectedTab == 5,
+                    onClick = { selectedTab = 5 },
+                    icon = { Icon(Icons.Default.Star, contentDescription = "Enfants") },
+                    label = { Text("Enfants", fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) }
                 )
             }
         }
@@ -210,13 +228,21 @@ fun SalatiApp() {
                         prefs.edit().putInt("last_surah", surahNum).apply()
                     }
                 )
-                3 -> HadithScreen(
+                3 -> ProphetsScreen()
+                4 -> HadithScreen(
                     favoriteHadithIds = favoriteHadiths,
                     onToggleFavorite = { id ->
                         val updated = favoriteHadiths.toMutableSet()
                         if (updated.contains(id)) updated.remove(id) else updated.add(id)
                         favoriteHadiths = updated
                         prefs.edit().putStringSet("favorite_hadiths", updated.map { it.toString() }.toSet()).apply()
+                    }
+                )
+                5 -> KidsGamesScreen(
+                    totalStars = kidsStars,
+                    onAddStars = { earned ->
+                        kidsStars += earned
+                        prefs.edit().putInt("kids_stars", kidsStars).apply()
                     }
                 )
             }

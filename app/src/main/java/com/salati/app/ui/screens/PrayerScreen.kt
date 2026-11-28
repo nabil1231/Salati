@@ -126,7 +126,6 @@ fun PrayerScreen(
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // Top Bar: Location & Method
         item {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -179,7 +178,6 @@ fun PrayerScreen(
             }
         }
 
-        // Hero Countdown Card
         item {
             Card(
                 modifier = Modifier.fillMaxWidth(),
@@ -251,7 +249,6 @@ fun PrayerScreen(
             }
         }
 
-        // Prayer List
         items(prayers) { item ->
             PrayerRowCard(
                 item = item,

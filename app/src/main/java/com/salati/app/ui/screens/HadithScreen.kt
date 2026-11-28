@@ -233,7 +233,6 @@ private fun AdhkarAndTasbihTab() {
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // Interactive Tasbih Counter Card
         item {
             Card(
                 modifier = Modifier.fillMaxWidth(),

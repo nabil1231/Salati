@@ -5,6 +5,8 @@ import com.salati.app.model.AyahItem
 import com.salati.app.model.CityOption
 import com.salati.app.model.DhikrItem
 import com.salati.app.model.HadithItem
+import com.salati.app.model.ProphetStoryItem
+import com.salati.app.model.QuranStoryItem
 import com.salati.app.model.SurahInfo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -588,4 +590,294 @@ object IslamicDataRepository {
             1
         )
     )
+
+
+    val PROPHET_STORIES = listOf(
+        ProphetStoryItem(
+            id = 1,
+            nameFr = "Adam (عليه السلام)",
+            nameAr = "آدم عليه السلام",
+            titleFr = "Le Père de l'Humanité & Le Début de la Création",
+            isUluAlAzm = false,
+            quranReference = "Sourate Al-Baqara (2:30-39) • Sourate Al-A'raf (7:11-25)",
+            summaryFr = "Allah créa Adam de terre et lui insuffla de Son Esprit. Il lui enseigna les noms de toutes choses et ordonna aux anges de se prosterner devant lui par respect. Seul Iblis (Satan) refusa par orgueil. Adam et Hawwa (Ève) vécurent au Paradis jusqu'à ce qu'Iblis les pousse à goûter à l'arbre interdit. Ils se repentirent sincèrement auprès d'Allah, Qui accueillit leur repentir et fit d'eux les premiers habitants de la Terre.",
+            summaryAr = "خلق الله آدم عليه السلام بيديه من تراب، ونفخ فيه من روحه، وعلّمه الأسماء كلها، وأمر الملائكة بالسجود له فسجدوا إلا إبليس أبى واستكبر. أسكن الله آدم وزوجه حواء الجنة، فلما وسوس لهما الشيطان وأكلا من الشجرة، تابا إلى الله واستغفراه، فتاب الله عليهما وأهبطهما إلى الأرض لعمارتها.",
+            lessonsFr = "La grandeur de l'être humain réside dans la science et l'humilité. Contrairement à l'orgueil d'Iblis, le repentir sincère efface la faute et rapproche le serviteur de son Seigneur.",
+            youtubeVideoId = "VQtyczrmgDU",
+            youtubeSearchQuery = "قصص الأنبياء قصة آدم نبيل العوضي",
+            audioArchiveUrl = "https://archive.org/details/Nabil_Al_Awadi_Stories_Of_The_Prophets"
+        ),
+        ProphetStoryItem(
+            id = 2,
+            nameFr = "Nuh / Noé (عليه السلام)",
+            nameAr = "نوح عليه السلام",
+            titleFr = "950 Ans d'Appel & L'Arche du Salut",
+            isUluAlAzm = true,
+            quranReference = "Sourate Nuh (71:1-28) • Sourate Hud (11:25-49)",
+            summaryFr = "Envoyé à un peuple qui adorait des idoles, le prophète Nuh (عليه السلام) appela les siens au monothéisme pur nuit et jour pendant 950 ans avec une patience exemplaire. Seule une poignée de croyants répondit à son appel. Sur ordre d'Allah, Nuh construisit une immense arche sous les moqueries des incrédules. Lorsque le Déluge submergea la terre, Allah sauva Nuh et les croyants à bord de l'arche.",
+            summaryAr = "دعا نبي الله نوح عليه السلام قومه إلى توحيد الله وترك عبادة الأصنام تسعمائة وخمسين عامًا ليلاً ونهارًا، فلم يؤمن معه إلا قليل. فأمره الله بصنع الفلك، ولما جاء أمر الله وفار التنور، حمل فيها من كل زوجين اثنين وأهله إلا من سبق عليه القول، وأغرق الله المكذبين.",
+            lessonsFr = "La persévérance dans le bien ne se mesure pas au nombre de partisans, mais à la fidélité envers Allah. Le salut appartient toujours à ceux qui obéissent aux commandements divins.",
+            youtubeVideoId = "Nf4JdvFIleA",
+            youtubeSearchQuery = "قصص الأنبياء قصة نوح نبيل العوضي",
+            audioArchiveUrl = "https://archive.org/details/Nabil_Al_Awadi_Stories_Of_The_Prophets"
+        ),
+        ProphetStoryItem(
+            id = 3,
+            nameFr = "Hud & Salih (عليهما السلام)",
+            nameAr = "هود وصالح عليهما السلام",
+            titleFr = "Les Peuples de 'Ad et Thamud",
+            isUluAlAzm = false,
+            quranReference = "Sourate Hud (11:50-68) • Sourate Ash-Shu'ara (26:123-159)",
+            summaryFr = "Allah envoya Hud au puissant peuple de 'Ad, fier de sa force physique et de ses monuments, puis Salih au peuple de Thamud qui taillait des demeures dans les montagnes. Salih leur apporta le miracle de la chamelle d'Allah, mais les notables la tuèrent par rébellion. Les deux peuples furent anéantis pour avoir rejeté les messagers et semé l'injustice.",
+            summaryAr = "أرسل الله هودًا عليه السلام إلى قوم عاد الذين اغتروا بقوتهم، وأرسل صالحًا عليه السلام إلى قوم ثمود الذين ينحتون من الجبال بيوتًا، وآتاهم آية الناقة فعقروها، فأهلك الله الظالمين ونجى هودًا وصالحًا والذين آمنوا معهما برحمة منه.",
+            lessonsFr = "La puissance matérielle et la richesse ne protègent jamais d'un châtiment divin lorsque la gratitude envers Allah laisse place à l'arrogance.",
+            youtubeVideoId = "zDzsg7KsdOM",
+            youtubeSearchQuery = "قصص الأنبياء قصة هود وصالح نبيل العوضي",
+            audioArchiveUrl = "https://archive.org/details/Nabil_Al_Awadi_Stories_Of_The_Prophets"
+        ),
+        ProphetStoryItem(
+            id = 4,
+            nameFr = "Ibrahim / Abraham (عليه السلام)",
+            nameAr = "إبراهيم عليه السلام",
+            titleFr = "L'Ami Intime d'Allah (Khalilullah) & La Construction de la Kaaba",
+            isUluAlAzm = true,
+            quranReference = "Sourate Al-Anbiya (21:51-73) • Sourate As-Saffat (37:83-113)",
+            summaryFr = "Ibrahim (عليه السلام) brisa les idoles de son peuple pour leur démontrer leur impuissance. Jeté dans un immense bûcher par le roi tyran, Allah ordonna au feu : « Ô feu, sois pour Ibrahim une fraîcheur salutaire ». Il émigra ensuite avec Hajar et leur fils Ismaïl à La Mecque où jaillit la source de Zamzam, puis ils élevèrent ensemble les fondations de la Kaaba.",
+            summaryAr = "حاجّ إبراهيم عليه السلام قومه في عبادة الأصنام وحطّمها، فألقوه في النار فجعلها الله بردًا وسلامًا عليه. ثم هاجر بأهله إلى مكة المكرمة حيث فجّر الله زمزم لإسماعيل وأمه هاجر، ورفع إبراهيم وإسماعيل قواعد البيت الحرام.",
+            lessonsFr = "La confiance absolue en Allah (Tawakkul) transforme les plus grandes épreuves en miracles et en miséricorde.",
+            youtubeVideoId = "RTSTMl5KzKA",
+            youtubeSearchQuery = "قصص الأنبياء قصة إبراهيم نبيل العوضي",
+            audioArchiveUrl = "https://archive.org/details/Nabil_Al_Awadi_Stories_Of_The_Prophets"
+        ),
+        ProphetStoryItem(
+            id = 5,
+            nameFr = "Yusuf / Joseph (عليه السلام)",
+            nameAr = "يوسف عليه السلام",
+            titleFr = "Le Plus Beau des Récits : De la Citerne au Trône d'Égypte",
+            isUluAlAzm = false,
+            quranReference = "Sourate Yusuf (12:1-111)",
+            summaryFr = "Doté d'une beauté et d'une sagesse exceptionnelles, Yusuf fut jeté au fond d'un puits par jalousie de ses frères, vendu comme esclave en Égypte, puis emprisonné injustement malgré son innocence. Grâce à la science de l'interprétation des rêves qu'Allah lui accorda, il sauva l'Égypte de sept années de famine, devint ministre des trésors et pardonna noblement à ses frères.",
+            summaryAr = "ابتُلي يوسف عليه السلام بحسد إخوته فألقوه في الجب، ثم بيع في مصر، وصبر على البلاء والسجن فآتاه الله العلم وتأويل الرؤى، ومكّن له في الأرض فصار على خزائن مصر، واجتمع شمله بأبيه يعقوب وإخوته وعفا عنهم.",
+            lessonsFr = "La patience face à l'injustice et la chasteté face à la tentation mènent toujours à l'élévation. Le pardon au moment où l'on détient le pouvoir est le sommet de la noblesse.",
+            youtubeVideoId = "eLC6K7YyIIU",
+            youtubeSearchQuery = "قصص الأنبياء قصة يوسف نبيل العوضي",
+            audioArchiveUrl = "https://archive.org/details/Nabil_Al_Awadi_Stories_Of_The_Prophets"
+        ),
+        ProphetStoryItem(
+            id = 6,
+            nameFr = "Ayyub & Yunus (عليهما السلام)",
+            nameAr = "أيوب ويونس عليهما السلام",
+            titleFr = "La Patience d'Ayyub & L'Invocation de Yunus dans les Ténèbres",
+            isUluAlAzm = false,
+            quranReference = "Sourate Al-Anbiya (21:83-88) • Sourate As-Saffat (37:139-148)",
+            summaryFr = "Éprouvé dans sa santé, ses biens et sa famille durant de longues années, Ayyub resta reconnaissant envers Allah qui lui rendit la santé et multiplia ses bienfaits. Quant à Yunus, avalé par une immense baleine, il invoqua Allah dans les ténèbres : « Nulle divinité sauf Toi, Gloire à Toi, j'étais parmi les injustes », et Allah le délivra.",
+            summaryAr = "صبر أيوب عليه السلام على المرض وفقد الأهل والمال حتى كشف الله ضره وآتاه أهله ومثلهم معهم. ونادى يونس عليه السلام في ظلمات بطن الحوت: لا إله إلا أنت سبحانك إني كنت من الظالمين، فاستجاب الله له ونجّاه.",
+            lessonsFr = "L'invocation sincère dans l'adversité (« La ilaha illa Anta Subhanaka inni kuntu minadh-dhalimin ») ouvre les portes de la délivrance.",
+            youtubeVideoId = "cfR7wL_YQWE",
+            youtubeSearchQuery = "قصص الأنبياء قصة أيوب ويونس نبيل العوضي",
+            audioArchiveUrl = "https://archive.org/details/Nabil_Al_Awadi_Stories_Of_The_Prophets"
+        ),
+        ProphetStoryItem(
+            id = 7,
+            nameFr = "Musa / Moïse (عليه السلام)",
+            nameAr = "موسى عليه السلام",
+            titleFr = "L'Interlocuteur d'Allah (Kalimullah) face à Pharaon",
+            isUluAlAzm = true,
+            quranReference = "Sourate Al-Qasas (28:1-43) • Sourate Ta-Ha (20:9-98)",
+            summaryFr = "Sauvé des eaux du Nil bébé et élevé dans le palais même de Pharaon, Musa reçut la prophétie au mont Tur où Allah lui parla directement. Armé des miracles du bâton et de la main blanche, il affronta la tyrannie de Pharaon. Lorsque Pharaon et son armée poursuivirent les croyants, Allah fendit la mer en deux pour sauver Musa et engloutir les oppresseurs.",
+            summaryAr = "نجّى الله موسى عليه السلام وهو رضيع في اليم، ثم اصطفاه بالنبوة وكلمه تكليمًا، وأرسله إلى فرعون بالآيات البينات، وفلق له البحر فنجّى بني إسرائيل وأغرق فرعون وجنوده.",
+            lessonsFr = "Face à la tyrannie la plus puissante, la certitude du croyant (« Non, mon Seigneur est avec moi, Il va me guider ») suffit à ouvrir un chemin là où il n'y en avait pas.",
+            youtubeVideoId = "CaMjhJNgw5M",
+            youtubeSearchQuery = "قصص الأنبياء قصة موسى نبيل العوضي",
+            audioArchiveUrl = "https://archive.org/details/Nabil_Al_Awadi_Stories_Of_The_Prophets"
+        ),
+        ProphetStoryItem(
+            id = 8,
+            nameFr = "Dawud & Sulayman (عليهما السلام)",
+            nameAr = "داود وسليمان عليهما السلام",
+            titleFr = "La Sagesse, Les Psaumes & Le Royaume Béni",
+            isUluAlAzm = false,
+            quranReference = "Sourate An-Naml (27:15-44) • Sourate Saba (34:10-14)",
+            summaryFr = "Allah accorda à Dawud la royauté, la sagesse, une voix mélodieuse avec laquelle les montagnes et les oiseaux glorifiaient Allah, ainsi que l'assouplissement du fer. Son fils Sulayman hérita de la prophétie et reçut un royaume unique : il comprenait le langage des oiseaux et des fourmis, et commandait aux vents et aux djinns tout en restant un serviteur profondément reconnaissant.",
+            summaryAr = "آتى الله داود عليه السلام الملك والحكمة والزبور وألان له الحديد، وورثه ابنه سليمان عليه السلام فعلّمه الله منطق الطير وسخّر له الريح والجن، فكان ملكًا نبيًا شاكرًا لأنعم الله.",
+            lessonsFr = "La véritable réussite consiste à utiliser le pouvoir, le savoir et les richesses comme des moyens d'être reconnaissant envers Allah et de servir la justice.",
+            youtubeVideoId = "zDzsg7KsdOM",
+            youtubeSearchQuery = "قصص الأنبياء قصة داود وسليمان نبيل العوضي",
+            audioArchiveUrl = "https://archive.org/details/Nabil_Al_Awadi_Stories_Of_The_Prophets"
+        ),
+        ProphetStoryItem(
+            id = 9,
+            nameFr = "Isa / Jésus (عليه السلام)",
+            nameAr = "عيسى عليه السلام",
+            titleFr = "La Parole d'Allah & Les Miracles par Permission Divine",
+            isUluAlAzm = true,
+            quranReference = "Sourate Maryam (19:16-36) • Sourate Al-Imran (3:45-55)",
+            summaryFr = "Né miraculeusement de la vierge pure Maryam sans père par le décret d'Allah (« Sois ! »), Isa parla dès le berceau pour innocenter sa mère. Par la permission d'Allah, il guérissait l'aveugle-né et le lépreux, et ressuscitait les morts. Il appela les fils d'Israël à adorer Allah Seul et annonça la venue du dernier Prophète, Ahmad (Muhammad ﷺ).",
+            summaryAr = "وُلد عيسى ابن مريم عليه السلام بمعجزة إلهية من غير أب، وتكلم في المهد، وأيّده الله بالمعجزات الباهرة بإذنه، ودعا إلى عبادة الله وحده، وبشّر برسول يأتي من بعده اسمه أحمد ﷺ، ورفعه الله إليه.",
+            lessonsFr = "L'amour et le respect envers Isa (عليه السلام) et sa mère Maryam font partie intégrante de la foi du musulman, dans le cadre du monothéisme pur.",
+            youtubeVideoId = "cfR7wL_YQWE",
+            youtubeSearchQuery = "قصص الأنبياء قصة عيسى نبيل العوضي",
+            audioArchiveUrl = "https://archive.org/details/Nabil_Al_Awadi_Stories_Of_The_Prophets"
+        ),
+        ProphetStoryItem(
+            id = 10,
+            nameFr = "Muhammad (ﷺ)",
+            nameAr = "محمد صلى الله عليه وسلم",
+            titleFr = "Le Sceau des Prophètes & La Miséricorde pour l'Univers",
+            isUluAlAzm = true,
+            quranReference = "Sourate Al-Anbiya (21:107) • Sourate Al-Ahzab (33:40)",
+            summaryFr = "Né à La Mecque en l'an 570, connu pour sa véracité et son honnêteté (As-Sadiq Al-Amin), Muhammad ﷺ reçut la révélation du Saint Coran dans la grotte de Hira à l'âge de 40 ans. Pendant 23 ans, à La Mecque puis à Médine, il transmit le message final de l'Islam, réforma les cœurs et établit une communauté fondée sur la foi, la justice et la fraternité.",
+            summaryAr = "خاتم الأنبياء والمرسلين، وُلد بمكة المكرمة وعُرف بالصادق الأمين، نزل عليه الوحي بالقرآن الكريم في غار حراء، فبلّغ الرسالة وأدّى الأمانة وجاهد في الله حق جهاده حتى أتمّ الله به الدين وجعله رحمة للعالمين.",
+            lessonsFr = "Suivre la Sunna du Prophète Muhammad ﷺ dans l'adoration, la miséricorde familiale et la droiture morale est le chemin vers l'amour d'Allah.",
+            youtubeVideoId = "VQtyczrmgDU",
+            youtubeSearchQuery = "السيرة النبوية كاملة نبيل العوضي",
+            audioArchiveUrl = "https://archive.org/details/Nabil_Al_Awadi_Stories_Of_The_Prophets"
+        )
+    )
+
+
+
+    val QURAN_STORIES = listOf(
+        QuranStoryItem(
+            id = 1,
+            titleFr = "Les Gens de la Caverne (Ashab Al-Kahf)",
+            titleAr = "أصحاب الكهف",
+            subtitleFr = "Les jeunes croyants endormis 309 ans par miracle divin",
+            surahName = "Sourate Al-Kahf (18)",
+            quranReference = "Sourate Al-Kahf (18:9-26)",
+            summaryFr = "Un groupe de jeunes gens croyants refusa d'adorer les idoles d'un roi tyrannique et se réfugia dans une caverne avec leur chien en invoquant la miséricorde d'Allah. Allah les plongea dans un profond sommeil durant 309 années lunaires, préservant leurs corps et retournant leurs flancs, avant de les réveiller comme un signe éclatant de Sa puissance et de la vérité de la Résurrection.",
+            summaryAr = "فتية آمنوا بربهم ورفضوا عبادة الأصنام في زمن ملك ظالم، فلجأوا إلى الكهف ومعهم كلبهم داعين الله أن يهيئ لهم من أمرهم رشدًا. فضرب الله على آذانهم في الكهف ثلاثمائة سنين وازدادوا تسعًا، ثم بعثهم ليعلم الناس أن وعد الله حق.",
+            lessonsFr = "Lorsque le croyant quitte le mal pour préserver sa foi, Allah lui accorde un refuge inattendu et protège sa religion.",
+            youtubeVideoId = "0yH78W4rG0M",
+            youtubeSearchQuery = "قصص القرآن قصة أصحاب الكهف نبيل العوضي",
+            audioArchiveUrl = "https://archive.org/details/Qisas_Al_Quran_Nabil_Al_Awadi"
+        ),
+        QuranStoryItem(
+            id = 2,
+            titleFr = "Dhul-Qarnayn & Gog et Magog",
+            titleAr = "ذو القرنين ويأجوج ومأجوج",
+            subtitleFr = "Le roi juste qui bâtit la muraille de fer et de cuivre",
+            surahName = "Sourate Al-Kahf (18)",
+            quranReference = "Sourate Al-Kahf (18:83-98)",
+            summaryFr = "Allah établit Dhul-Qarnayn sur terre et lui donna les moyens d'accomplir de grandes œuvres. Il voyagea vers le couchant puis vers le levant en établissant la justice. Arrivé entre deux montagnes où un peuple souffrait des ravages de Gog et Magog (Ya'juj et Ma'juj), il refusa leur tribut et construisit avec eux une immense muraille de blocs de fer recouverts de cuivre fondu, tout en attribuant ce succès uniquement à la miséricorde d'Allah.",
+            summaryAr = "مكّن الله لذي القرنين في الأرض وآتاه من كل شيء سببًا، فطاف في الأرض ناشرًا العدل، حتى بلغ بين السدين حيث اشتكى إليه قوم من إفساد يأجوج ومأجوج، فبنى لهم ردمًا عظيمًا من زبر الحديد والنحاس المذاب، وردّ الفضل لله وحده.",
+            lessonsFr = "Le pouvoir et la science sont une responsabilité au service de la justice, et le croyant reste humble face à ses réalisations.",
+            youtubeVideoId = "kY2mP0xN_4w",
+            youtubeSearchQuery = "قصص القرآن قصة ذو القرنين نبيل العوضي",
+            audioArchiveUrl = "https://archive.org/details/Qisas_Al_Quran_Nabil_Al_Awadi"
+        ),
+        QuranStoryItem(
+            id = 3,
+            titleFr = "Musa et Al-Khidr",
+            titleAr = "قصة موسى والخضر",
+            subtitleFr = "La quête de la science cachée au confluent des deux mers",
+            surahName = "Sourate Al-Kahf (18)",
+            quranReference = "Sourate Al-Kahf (18:60-82)",
+            summaryFr = "Le prophète Musa (عليه السلام) entreprit un long voyage pour rencontrer Al-Khidr, un serviteur à qui Allah avait accordé une science particulière. Au cours de leur cheminement, Al-Khidr accomplit trois actes apparemment incompréhensibles : il endommagea un bateau appartenant à de pauvres pêcheurs, ôta la vie à un jeune garçon rebelle et redressa gratuitement un mur dans un village inhospitalier. Il révéla ensuite la sagesse divine derrière chaque acte.",
+            summaryAr = "رحل نبي الله موسى عليه السلام لطلب العلم عند العبد الصالح الخضر، فصاحبه في ثلاث وقائع: خرق السفينة، وقتل الغلام، وإقامة الجدار، ثم بيّن له الخضر الحكمة الإلهية الخفية وراء كل أمر وما فيه من رحمة وعدل.",
+            lessonsFr = "La sagesse d'Allah dépasse la perception humaine immédiate : ce qui semble être une épreuve apparente cache souvent une protection immense.",
+            youtubeVideoId = "w4H8c_xM0yQ",
+            youtubeSearchQuery = "قصص القرآن قصة موسى والخضر نبيل العوضي",
+            audioArchiveUrl = "https://archive.org/details/Qisas_Al_Quran_Nabil_Al_Awadi"
+        ),
+        QuranStoryItem(
+            id = 4,
+            titleFr = "Luqman Al-Hakim",
+            titleAr = "وصايا لقمان الحكيم لابنه",
+            subtitleFr = "Les conseils d'or d'un père sage à son fils",
+            surahName = "Sourate Luqman (31)",
+            quranReference = "Sourate Luqman (31:12-19)",
+            summaryFr = "Allah accorda la sagesse à Luqman et immortalisa dans le Coran les exhortations pleines de tendresse qu'il adressa à son fils : ne rien associer à Allah car le polythéisme est une immense injustice, être bienfaisant envers ses parents, accomplir la prière (Salat), ordonner le bien, patienter face aux épreuves, ne pas détourner le visage par orgueil et marcher avec modestie.",
+            summaryAr = "آتى الله لقمان الحكمة وخلّد في القرآن وصاياه العظيمة لابنه: توحيد الله وعدم الشرك به، وبر الوالدين، وإقامة الصلاة، والأمر بالمعروف والنهي عن المنكر، والصبر، والتواضع في المشي وخفض الصوت.",
+            lessonsFr = "L'éducation des enfants repose sur la douceur, le monothéisme pur, la piété filiale et l'humilité dans le comportement quotidien.",
+            youtubeVideoId = "9z1W5kL7pQ0",
+            youtubeSearchQuery = "قصص القرآن قصة لقمان الحكيم نبيل العوضي",
+            audioArchiveUrl = "https://archive.org/details/Qisas_Al_Quran_Nabil_Al_Awadi"
+        ),
+        QuranStoryItem(
+            id = 5,
+            titleFr = "Qarun (Coré)",
+            titleAr = "قصة قارون",
+            subtitleFr = "L'orgueil des trésors engloutis par la terre",
+            surahName = "Sourate Al-Qasas (28)",
+            quranReference = "Sourate Al-Qasas (28:76-82)",
+            summaryFr = "Qarun faisait partie du peuple de Musa et possédait des trésors si immenses que leurs clés pesaient lourdement à un groupe d'hommes robustes. Les sages de son peuple lui conseillèrent de rechercher l'Au-delà avec ses biens et de ne pas semer la corruption, mais il répondit avec arrogance qu'il ne devait sa fortune qu'à sa propre science. Allah fit alors engloutir Qarun et sa demeure sous la terre.",
+            summaryAr = "آتى الله قارون من الكنوز ما إن مفاتحه لتنوء بالعصبة أولي القوة، فنصحه قومه ألا يفرح ولا يبغي في الأرض، فاستكبر وقال إنما أوتيته على علم عندي، فخسف الله به وبداره الأرض فما كان له من فئة ينصرونه من دون الله.",
+            lessonsFr = "La richesse est un dépôt d'Allah : la gratitude et la générosité la bénissent, tandis que l'ingratitude et l'arrogance causent sa perte.",
+            youtubeVideoId = "3L8kM2vR7nE",
+            youtubeSearchQuery = "قصص القرآن قصة قارون نبيل العوضي",
+            audioArchiveUrl = "https://archive.org/details/Qisas_Al_Quran_Nabil_Al_Awadi"
+        ),
+        QuranStoryItem(
+            id = 6,
+            titleFr = "Les Gens du Fossé (Ashab Al-Ukhdud)",
+            titleAr = "أصحاب الأخدود",
+            subtitleFr = "Le jeune garçon croyant et la constance face à l'épreuve",
+            surahName = "Sourate Al-Buruj (85)",
+            quranReference = "Sourate Al-Buruj (85:1-10)",
+            summaryFr = "Un jeune garçon découvrit la foi en Allah auprès d'un moine pieux et reçut par permission divine le don de guérir les aveugles et les malades. Le roi tyran tenta en vain de le faire périr, jusqu'à ce que le jeune homme lui dise qu'il ne pourrait le tuer qu'en prononçant : « Au nom d'Allah, le Seigneur de ce garçon ». À cet instant, toute la foule crut en Allah, et le roi fit creuser des fossés remplis de feu pour les croyants qui restèrent fermes jusqu'au bout.",
+            summaryAr = "آمن غلام بربه وثبت على التوحيد حتى آمن الناس جميعًا برب الغلام، فشق الملك الظالم أخاديد من نار وألقى فيها المؤمنين الذين ثبتوا على إيمانهم ولم يفتنوا، فبشّرهم الله بجنات تجري من تحتها الأنهار وذلك الفوز الكبير.",
+            lessonsFr = "La foi véritable donne au cœur une sérénité et un courage que nulle menace matérielle ne peut ébranler.",
+            youtubeVideoId = "7pQ2X9mW4kA",
+            youtubeSearchQuery = "قصص القرآن قصة أصحاب الأخدود نبيل العوضي",
+            audioArchiveUrl = "https://archive.org/details/Qisas_Al_Quran_Nabil_Al_Awadi"
+        ),
+        QuranStoryItem(
+            id = 7,
+            titleFr = "Les Gens de l'Éléphant (Ashab Al-Fil)",
+            titleAr = "أصحاب الفيل",
+            subtitleFr = "Comment Allah protégea la Kaaba avant la naissance du Prophète ﷺ",
+            surahName = "Sourate Al-Fil (105)",
+            quranReference = "Sourate Al-Fil (105:1-5)",
+            summaryFr = "L'année même de la naissance du Prophète Muhammad ﷺ, le gouverneur Abraha marcha sur La Mecque avec une immense armée précédée d'un éléphant afin de détruire la Kaaba. Lorsque l'éléphant refusa d'avancer vers la Maison Sacrée, Allah envoya des nuées d'oiseaux (Ababil) portant des pierres d'argile durcie qui anéantirent l'armée envahissante.",
+            summaryAr = "زحف أبرهة بجيش عظيم يتقدمه الفيل لهدم الكعبة المشرفة، فبرك الفيل وامتنع عن التقدم نحو البيت الحرام، وأرسل الله عليهم طيرًا أبابيل ترميهم بحجارة من سجيل فجعلهم كعصف مأكول، وحفظ الله بيته الحرام.",
+            lessonsFr = "Allah veille sur Ses sanctuaires et déjoue les plans des orgueilleux par les créatures les plus humbles.",
+            youtubeVideoId = "5mN8R4tK1wQ",
+            youtubeSearchQuery = "قصص القرآن قصة أصحاب الفيل نبيل العوضي",
+            audioArchiveUrl = "https://archive.org/details/Qisas_Al_Quran_Nabil_Al_Awadi"
+        ),
+        QuranStoryItem(
+            id = 8,
+            titleFr = "Talut et Jalut (Saül et Goliath)",
+            titleAr = "قصة طالوت وجالوت",
+            subtitleFr = "La victoire d'une petite troupe endurante par la permission d'Allah",
+            surahName = "Sourate Al-Baqara (2)",
+            quranReference = "Sourate Al-Baqara (2:246-251)",
+            summaryFr = "Allah désigna Talut comme roi pour guider les Fils d'Israël face à l'armée redoutable de Jalut (Goliath). Après l'épreuve de la rivière qui distingua les croyants sincères des hésitants, la petite troupe des croyants invoqua Allah avec constance : « Seigneur, déverse sur nous l'endurance, affermis nos pas et donne-nous la victoire ». Le jeune Dawud tua Jalut par la permission d'Allah.",
+            summaryAr = "اصطفى الله طالوت ملكًا على بني إسرائيل وزاده بسطة في العلم والجسم، فخرج بجيشه وابتلاهم الله بالنهر، فثبتت الفئة المؤمنة القليلة ودعوا الله بالصبر والثبات، فهزموهم بإذن الله وقتل داود جالوت.",
+            lessonsFr = "« Combien de fois une troupe peu nombreuse a-t-elle, par la grâce d'Allah, vaincu une troupe très nombreuse ! Et Allah est avec les endurants. »",
+            youtubeVideoId = "2wR9L4kP8mY",
+            youtubeSearchQuery = "قصص القرآن قصة طالوت وجالوت نبيل العوضي",
+            audioArchiveUrl = "https://archive.org/details/Qisas_Al_Quran_Nabil_Al_Awadi"
+        ),
+        QuranStoryItem(
+            id = 9,
+            titleFr = "Les Propriétaires du Verger (Ashab Al-Janna)",
+            titleAr = "أصحاب الجنة",
+            subtitleFr = "La leçon de l'aumône et du partage avec les nécessiteux",
+            surahName = "Sourate Al-Qalam (68)",
+            quranReference = "Sourate Al-Qalam (68:17-33)",
+            summaryFr = "Un homme pieux possédait un verger fertile dont il partageait toujours une part des récoltes avec les pauvres. Après sa mort, ses fils décidèrent de récolter les fruits dès l'aube en cachette afin de ne rien donner aux nécessiteux, sans dire « In sha Allah ». Durant la nuit, un fléau envoyé par Allah ravagea le jardin. Au matin, reconnaissant leur faute, ils se repentirent sincèrement.",
+            summaryAr = "ورث إخوة بستانًا مثمرًا عن أبيهم الصالح الذي كان يتصدق منه على الفقراء، فعزموا على قطف ثماره مبكرين لمنع المساكين منه ولم يستثنوا بمشيئة الله، فأصاب البستان طائف من ربك فأصبح كالصريم، فتابوا واستغفروا ربهم.",
+            lessonsFr = "L'aumône ne diminue jamais la richesse ; au contraire, priver les pauvres de leur droit attire la perte de la bénédiction.",
+            youtubeVideoId = "8vL3N6kP2rW",
+            youtubeSearchQuery = "قصص القرآن قصة أصحاب الجنة نبيل العوضي",
+            audioArchiveUrl = "https://archive.org/details/Qisas_Al_Quran_Nabil_Al_Awadi"
+        ),
+        QuranStoryItem(
+            id = 10,
+            titleFr = "La Vache des Fils d'Israël",
+            titleAr = "قصة بقرة بني إسرائيل",
+            subtitleFr = "La soumission prompte aux commandements d'Allah",
+            surahName = "Sourate Al-Baqara (2)",
+            quranReference = "Sourate Al-Baqara (2:67-73)",
+            summaryFr = "Lorsqu'un meurtre mystérieux eut lieu parmi les Fils d'Israël, Allah leur ordonna par l'intermédiaire de Musa d'immoler une vache. Au lieu d'obéir simplement, ils multiplièrent les questions sur son âge, sa couleur et ses caractéristiques, rendant la tâche toujours plus difficile. Lorsqu'ils l'immolèrent enfin et frappèrent le défunt d'un morceau de celle-ci, Allah lui redonna vie pour désigner le coupable.",
+            summaryAr = "أمر الله بني إسرائيل على لسان موسى عليه السلام بذبح بقرة ليكشف لهم قاتل القتيل، فكثر سؤالهم وتعنتهم في أوصافها فشدد الله عليهم، فلما ذبحوها وضربوا القتيل ببعضها أحياه الله فأخبر عن قاتله.",
+            lessonsFr = "L'obéissance spontanée et confiante aux ordres d'Allah apporte la facilité et la bénédiction.",
+            youtubeVideoId = "4nK8P2mR6wQ",
+            youtubeSearchQuery = "قصص القرآن قصة بقرة بني إسرائيل نبيل العوضي",
+            audioArchiveUrl = "https://archive.org/details/Qisas_Al_Quran_Nabil_Al_Awadi"
+        )
+    )
+
 }

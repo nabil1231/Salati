@@ -149,7 +149,6 @@ fun QiblaScreen(
                 val center = Offset(size.width / 2f, size.height / 2f)
                 val radius = size.minDimension / 2f - 12f
 
-                // Outer ring
                 drawCircle(
                     color = if (isAligned) EmeraldPrimary else GoldAccent.copy(alpha = 0.6f),
                     radius = radius,
@@ -157,9 +156,7 @@ fun QiblaScreen(
                     style = Stroke(width = 8f)
                 )
 
-                // Rotate dial with compass azimuth
                 rotate(degrees = -animatedAzimuth, pivot = center) {
-                    // Tick marks
                     for (angle in 0 until 360 step 15) {
                         val rad = Math.toRadians(angle.toDouble())
                         val inner = if (angle % 90 == 0) radius - 26f else radius - 14f
@@ -179,7 +176,6 @@ fun QiblaScreen(
                         )
                     }
 
-                    // Qibla needle
                     rotate(degrees = qiblaBearing, pivot = center) {
                         val needlePath = Path().apply {
                             moveTo(center.x, center.y - radius + 24f)
@@ -191,7 +187,6 @@ fun QiblaScreen(
                             path = needlePath,
                             color = if (isAligned) EmeraldPrimary else GoldAccent
                         )
-                        // Kaaba square marker at tip
                         drawRect(
                             color = Color(0xFF1A1A1A),
                             topLeft = Offset(center.x - 14f, center.y - radius + 6f),
@@ -200,7 +195,6 @@ fun QiblaScreen(
                     }
                 }
 
-                // Center pivot
                 drawCircle(
                     color = EmeraldPrimary,
                     radius = 12f,

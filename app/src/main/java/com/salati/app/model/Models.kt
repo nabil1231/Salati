@@ -58,3 +58,33 @@ data class DhikrItem(
     val textFr: String,
     val targetCount: Int
 )
+
+data class ProphetStoryItem(
+    val id: Int,
+    val nameFr: String,
+    val nameAr: String,
+    val titleFr: String,
+    val isUluAlAzm: Boolean,
+    val quranReference: String,
+    val summaryFr: String,
+    val summaryAr: String,
+    val lessonsFr: String,
+    val youtubeVideoId: String,
+    val youtubeSearchQuery: String,
+    val audioArchiveUrl: String
+)
+
+data class QuranStoryItem(
+    val id: Int,
+    val titleFr: String,
+    val titleAr: String,
+    val subtitleFr: String,
+    val surahName: String,
+    val quranReference: String,
+    val summaryFr: String,
+    val summaryAr: String,
+    val lessonsFr: String,
+    val youtubeVideoId: String,
+    val youtubeSearchQuery: String,
+    val audioArchiveUrl: String
+)

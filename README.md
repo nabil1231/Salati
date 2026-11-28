@@ -1,4 +1,4 @@
-# 🕌 Salati (صلاتي) — Application Android (Prières, Qibla, Coran & Ahadith)
+# 🕌 Salati (صلاتي) — Application Android Complète (Prières, Qibla, Coran, Qissas, Ahadith & Jeux Enfants)
 
 **Salati** est une application mobile Android native développée en **Kotlin & Jetpack Compose** (Material 3) fonctionnant **hors-ligne** (*offline-first*).
 
@@ -8,40 +8,33 @@
 
 1. **Horaires de Prière (Salat)**
    - Calcul astronomique local hors-ligne (`batoulapps/adhan`) avec support des conventions : **Maroc (Ministère des Habous)**, **MWL**, **Umm Al-Qura**, **UOIF (France)**, **Égypte**, **ISNA**.
-   - Détection GPS automatique + sélecteur intégré de villes (Casablanca, Rabat, Marrakech, Fès, Tanger, Agadir, La Mecque, Médine, Paris, Bruxelles, Montréal, etc.).
-   - Compte à rebours en temps réel avant la prochaine prière + calendrier Hégirien.
+   - Détection GPS automatique + sélecteur intégré de villes + compte à rebours en temps réel + calendrier Hégirien.
    - Notifications d'appel à la prière configurables par prière.
 
 2. **Boussole Qibla**
-   - Orientation précise en temps réel vers la Kaaba (La Mecque) via les capteurs magnétiques et accéléromètres du téléphone, avec calcul de distance et indicateur visuel d'alignement.
+   - Orientation précise en temps réel vers la Kaaba (La Mecque) via les capteurs magnétiques et accéléromètres du téléphone.
 
-3. **Le Saint Coran (Al-Quran)**
-   - Index complet des **114 Sourates** (noms en arabe et français, signification, lieu de révélation, nombre de versets).
-   - Texte arabe (*Uthmani*) et traduction française intégrés hors-ligne pour Al-Fatiha, Al-Kahf, Ya-Sin, Al-Mulk et tout le *Juz Amma* (sourates 93 à 114), avec téléchargement et mise en cache locale automatique pour l'ensemble des 114 sourates.
-   - Lecteur audio intégré (récitation de **Mishary Rashid Alafasy**), réglage de la taille de police et sauvegarde automatique de la dernière sourate lue.
+3. **Le Saint Coran (Al-Quran) — Lecture, Voix & Tafsir**
+   - Index des **114 Sourates**, récitation audio verset par verset (5 récitateurs au choix), suivi visuel automatique, cache hors-ligne et **Tafsir** (*Al-Muyassar* et *Al-Jalalayn*).
 
-4. **Ahadith Nabaouiya & Adhkar (Citadelle du Musulman)**
-   - Sélection authentique de hadiths (*Les 40 Hadiths d'An-Nawawi*, *Sahih Al-Bukhari*, *Sahih Muslim*) en arabe et français avec recherche, favoris et partage.
-   - Invocations quotidiennes (*Matin, Soir, Après la prière, Sommeil, Voyage*) et compteur **Tasbih** interactif.
+4. **Qissas Al-Anbiya & Qissas Al-Quran (قصص الأنبياء وقصص القرآن) — Vidéo & Audio**
+   - Histoires des Prophètes et grands récits du Coran en vidéo intégrée, narration vocale hors-ligne (Français & Arabe) et récit complet.
 
----
+5. **Ahadith Nabaouiya & Adhkar (Citadelle du Musulman)**
+   - Recueil de hadiths authentiques en arabe et français, invocations quotidiennes et compteur **Tasbih**.
 
-## 🚀 Comment obtenir le fichier `Salati.apk` prêt à installer (en 3 minutes, sans installer Android Studio)
-
-Ce projet contient un workflow **GitHub Actions** (`.github/workflows/build-apk.yml`) qui compile automatiquement l'APK dans le cloud :
-
-1. Créez un compte gratuit sur **[github.com](https://github.com)** (si vous n'en avez pas déjà un).
-2. Cliquez sur **New repository** (Nouveau dépôt), nommez-le `Salati`, puis cliquez sur **Create repository**.
-3. Décompressez cette archive `Salati-Android.zip` sur votre ordinateur, puis glissez-déposez tous les fichiers et dossiers dans votre dépôt GitHub (via *uploading an existing file* — veillez à bien inclure le dossier caché `.github`).
-4. Cliquez sur **Commit changes**.
-5. Allez dans l'onglet **Actions** de votre dépôt GitHub : la compilation démarre automatiquement (environ 2 à 3 minutes).
-6. Une fois la coche verte ✅ affichée, cliquez sur le workflow terminé et téléchargez **`Salati-APK`** dans la section **Artifacts**.
-7. Décompressez le fichier téléchargé pour obtenir **`Salati.apk`**, transférez-le sur votre téléphone Android et installez-le !
+6. **Jeux Islamiques pour Enfants (ألعاب إسلامية للأطفال) — 100 % Hors-Ligne**
+   - **Quiz Islamique Juniors :** 20 questions ludiques sur les piliers de l'Islam, les prophètes, le Coran et les bonnes manières (*Adab*) avec explications pédagogiques.
+   - **Alphabet Arabe & Lettres du Coran :** Apprentissage interactif des 28 lettres arabes avec prononciation vocale et jeu de reconnaissance.
+   - **Le Défi des Ablutions (Wudu) :** Puzzle interactif pour apprendre à remettre dans le bon ordre les 7 étapes des ablutions.
+   - **Memory des Bonnes Actions & Piliers :** Jeu de paires éducatif associant notions islamiques en arabe et français.
+   - Système de récompense par **étoiles (`⭐`)** et niveaux de progression sauvegardés localement.
 
 ---
 
-## 💻 Compilation locale (Optionnel — Android Studio)
+## 🚀 Comment obtenir le fichier `Salati.apk` prêt à installer (en 3 minutes)
 
-1. Ouvrez le dossier `Salati-Android` dans **Android Studio (Ladybug ou plus récent)**.
-2. Laissez Gradle synchroniser les dépendances (JDK 17 requis).
-3. Allez dans le menu **Build > Build Bundle(s) / APK(s) > Build APK(s)**.
+1. Créez un compte gratuit sur **[github.com](https://github.com)** puis cliquez sur **New repository** (`Salati`).
+2. Décompressez cette archive `Salati-Android-v7.zip` sur votre ordinateur, puis glissez-déposez tout le contenu du dossier `Salati-Android` dans votre dépôt GitHub (y compris `.github`).
+3. Cliquez sur **Commit changes**, puis ouvrez l'onglet **Actions**.
+4. Une fois la coche verte ✅ affichée, téléchargez **`Salati-APK`** dans **Artifacts**, décompressez-le et installez **`Salati.apk`** sur votre téléphone Android.
