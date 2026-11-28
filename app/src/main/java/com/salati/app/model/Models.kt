@@ -69,9 +69,10 @@ data class ProphetStoryItem(
     val summaryFr: String,
     val summaryAr: String,
     val lessonsFr: String,
-    val youtubeVideoId: String,
-    val youtubeSearchQuery: String,
-    val audioArchiveUrl: String
+    val videoArchiveItemId: String,
+    val videoTrackIndex: Int,
+    val audioArchiveItemId: String,
+    val audioTrackIndex: Int
 )
 
 data class QuranStoryItem(
@@ -84,7 +85,8 @@ data class QuranStoryItem(
     val summaryFr: String,
     val summaryAr: String,
     val lessonsFr: String,
-    val youtubeVideoId: String,
-    val youtubeSearchQuery: String,
-    val audioArchiveUrl: String
+    val videoArchiveItemId: String,
+    val videoTrackIndex: Int,
+    val audioArchiveItemId: String,
+    val audioTrackIndex: Int
 )
